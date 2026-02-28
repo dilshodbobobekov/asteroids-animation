@@ -1,0 +1,138 @@
+.wrapper {
+   width: 100%;
+   height: 100vh;
+   background: url(images/fon.jpg);
+   background-size: 100% 100%;
+   overflow: hidden;
+   position: relative;
+}
+.eaght {
+   width: 512px;
+   height: 512px;
+   position: absolute;
+   right: -100px;
+   bottom: -100px;
+   background: url(images/eaght.png);
+   background-size: 100% 100%;
+   animation-name: aylanish;
+   animation-duration: 20s;
+   animation-iteration-count: infinite;
+   animation-timing-function: linear;
+}
+
+.yuruvchi {
+   /* border: 1px solid #a13f3f; */
+   position: absolute;
+   animation-name: yurish;
+   animation-duration: 30s;
+}
+.aylanuvchi {
+   width: 100%;
+   height: 100%;
+   /* border: 1px solid #17a823; */
+   animation-name: aylanish;
+   animation-duration: 20s;
+   animation-iteration-count: infinite;
+   animation-timing-function: linear;
+}
+
+@keyframes aylanish {
+   0% {
+      transform: rotate(0deg);
+   }
+   100% {
+      transform: rotate(360deg);
+   }
+}
+
+@keyframes yurish {
+   0% {
+      left: -500px;
+   }
+   100% {
+      left: 2000px;
+   }
+}
+
+
+/* ===== MODERN CONTROL PANEL ===== */
+.panel {
+   position: absolute;
+   top: 40px;
+   left: 50%;
+   transform: translateX(-50%);
+   z-index: 10;
+
+   display: flex;
+   align-items: center;
+   gap: 18px;
+   flex-wrap: wrap;
+
+   padding: 18px 28px;
+   border-radius: 18px;
+
+   backdrop-filter: blur(18px);
+   background: rgba(255, 255, 255, 0.08);
+   border: 1px solid rgba(255, 255, 255, 0.2);
+   box-shadow: 0 0 40px rgba(0, 0, 0, 0.7);
+
+   color: white;
+   font-family: Segoe UI, sans-serif;
+}
+
+/* label text */
+.panel span {
+   font-size: 14px;
+   opacity: 0.9;
+}
+
+/* ===== MODERN INPUTS ===== */
+.panel input {
+   width: 75px;
+   padding: 8px;
+   border-radius: 10px;
+   border: none;
+   outline: none;
+   text-align: center;
+
+   background: rgba(255, 255, 255, 0.18);
+   color: white;
+   font-weight: bold;
+   font-size: 14px;
+
+   transition: 0.3s;
+}
+
+/* glow focus */
+.panel input:focus {
+   background: rgba(0, 212, 255, 0.25);
+   box-shadow: 0 0 15px #00d4ff;
+   transform: scale(1.05);
+}
+
+/* ===== NEON START BUTTON ===== */
+#start {
+   padding: 9px 22px;
+   border: none;
+   border-radius: 12px;
+
+   background: #00d4ff;
+   color: #000;
+   font-weight: bold;
+   letter-spacing: 1px;
+   text-transform: uppercase;
+
+   cursor: pointer;
+   transition: 0.35s;
+}
+
+/* hover glow */
+#start:hover {
+   box-shadow: 0 0 15px #00d4ff, 0 0 35px #00d4ff, 0 0 60px #00d4ff;
+   transform: scale(1.08);
+}
+
+/* click effect */
+#start:active {
+   transform: scale(0.95);
+}

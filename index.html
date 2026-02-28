@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Document</title>
+      <link rel="stylesheet" href="styles.css" />
+   </head>
+   <body>
+      <div class="wrapper">
+         <div class="panel">
+            <span>Number of Asteroids:</span>
+            <input type="text" id="count" />
+            <span>Interval (s):</span>
+            <input type="text" id="interval" />
+            <button id="start">start</button>
+         </div>
+         <div class="eaght"></div>
+      </div>
+
+      <script>
+         let interval = document.getElementById('interval');
+         let count = document.getElementById('count');
+         let startbtn = document.getElementById('start');
+         let heightwindow = window.innerHeight;
+         let maxheight=heightwindow/2;
+         let wrapper = document.querySelector(".wrapper");
+
+         function createAsteroids(maxheight){
+             const randomNumber = Math.floor(Math.random() * 5) + 1;
+             const randomSize = Math.floor(Math.random() * maxheight) + 1;
+
+             const randomPlace = Math.floor(Math.random() * heightwindow-randomSize) + 1;
+
+             let yurubchiBlock = document.createElement('div');
+             let aylanuvchiBlock = document.createElement('div');
+
+             yurubchiBlock.classList.add('yuruvchi');
+             aylanuvchiBlock.classList.add('aylanuvchi');
+
+             yurubchiBlock.style.width=`${randomSize}px`;
+             yurubchiBlock.style.height=`${randomSize}px`;
+             aylanuvchiBlock.style.background=`url(images/asteroid${randomNumber}.png)`;
+             aylanuvchiBlock.style.backgroundSize='100% 100%';
+             yurubchiBlock.style.top=`${randomPlace}px`;
+             yurubchiBlock.appendChild(aylanuvchiBlock);
+             return yurubchiBlock;
+         }
+
+         function deleteAsteroids(asteroid){
+             setTimeout(()=>{
+                 wrapper.removeChild(asteroid);
+             },20000)
+         }
+
+         let sound = new Audio('sound/fon.mp3');
+
+         function randomGenerateAsteroids(countAsteroids,randomTime){
+             let musicEndCount=0;
+             sound.play();
+             let checkStop=true;
+             for (let i=0;i<countAsteroids;i++){
+                 const time = Math.floor(Math.random() * randomTime);
+                 setTimeout(()=>{
+                     let asteroid=createAsteroids(maxheight);
+                     wrapper.appendChild(asteroid);
+                     deleteAsteroids(asteroid);
+                     musicEndCount++;
+                     if(musicEndCount==countAsteroids){
+                         setTimeout(()=>{
+                             sound.pause();
+                             sound.currentTime=0;
+                         },20000)
+
+                     }
+                 },time);
+             }
+
+         }
+
+         startbtn.addEventListener('click',()=>{
+             randomGenerateAsteroids(Number(count.value),Number(interval.value)*1000);
+         });
+      </script>
+   </body>
+</html>
